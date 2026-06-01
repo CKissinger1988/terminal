@@ -1,0 +1,21 @@
+// Copyright (c) Microsoft Corporation.
+// Licensed under the MIT license.
+
+import "IPaneContent.idl";
+
+namespace TerminalApp
+{
+    [default_interface]
+    runtimeclass ChatMessage : Windows.UI.Xaml.Data.INotifyPropertyChanged
+    {
+        ChatMessage(String author, String content);
+        String Author { get; };
+        String Content { get; };
+    };
+
+    [default_interface]
+    runtimeclass AIChatPaneContent : IPaneContent
+    {
+        AIChatPaneContent();
+    };
+}

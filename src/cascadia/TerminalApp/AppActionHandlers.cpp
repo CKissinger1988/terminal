@@ -1634,3 +1634,13 @@ namespace winrt::TerminalApp::implementation
         }
     }
 }
+
+    void TerminalPage::_HandleOpenAIChat(const IInspectable& /*sender*/, const ActionEventArgs& args)
+    {
+        if (auto tab = _GetFocusedTabImpl())
+        {
+            auto aiContent = winrt::make<AIChatPaneContent>();
+            _SplitPane(tab, SplitDirection::Right, 0.3f, std::make_shared<Pane>(aiContent));
+            args.Handled(true);
+        }
+    }
